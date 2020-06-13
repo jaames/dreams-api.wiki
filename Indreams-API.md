@@ -44,7 +44,7 @@ The following methods are available with only HMAC auth headers:
 | `GET` | [`photo/profile`](#get-photoprofile) |
 | `GET` | [`text/locale`](#get-textlocale) |
 
-The following methods are 
+The following methods require further authentication of some kind, probably PSN oAuth?
 
 | Method | Path |
 |:-|:-|
