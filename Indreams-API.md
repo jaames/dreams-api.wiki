@@ -21,10 +21,13 @@ The following methods are available with only HMAC auth headers:
 | Method | Path |
 |:-|:-|
 | `GET` | [`game/count/players`](#get-gamecountplayers) |
-| `` | |
+| `GET` | [`playlist`](#get-playlist) |
 
 ### GET game/count/players
 
 Returns the current number of users playing Dreams
 
-### 
+### GET playlist
+
+Returns the news feed, showcases, etc shown on the [indreams.me](https://indreams.me) homepage
+
