@@ -23,6 +23,8 @@ The following methods are available with only HMAC auth headers:
 | `GET` | [`game/count/players`](#get-gamecountplayers) |
 | `GET` | [`playlist`](#get-playlist) |
 | `GET` | [`playlist/search`](#get-playlistsearch) |
+| `GET` | [`search`](#get-search) |
+| `GET` | [`search/users`](#get-searchusers) |
 | `GET` | [`user/profile`](#get-userprofile) |
 | `GET` | [`user/creations`](#get-usercreations) |
 | `GET` | [`user/photos`](#get-userphotos) |
@@ -40,6 +42,48 @@ The following methods are available with only HMAC auth headers:
 | `GET` | [`creation/remixes`](#get-creationremixes) |
 | `GET` | [`creation/followers`](#get-creationfollowers) |
 | `GET` | [`photo/profile`](#get-photoprofile) |
+| `GET` | [`text/locale`](#get-textlocale) |
+
+The following methods are 
+
+| Method | Path |
+|:-|:-|
+| `POST` | `auth/presence/set` |
+| `POST` | `auth/accesstoken/update` |
+| `GET` | `user/id` |
+| `GET` | `user/edit` |
+| `GET` | `user/report` |
+| `GET` | `user/update` |
+| `POST` | `user/metadata/edit` |
+| `POST` | `user/hub/reset` |
+| `POST` | `user/role/switch` |
+| `POST` | `user/role/reset` |
+| `POST` | `user/follow/edit` |
+| `POST` | `user/like/edit` |
+| `GET` | `creation/edit` |
+| `GET` | `creation/live` |
+| `GET` | `creation/report` |
+| `POST` | `creation/metadata/edit` |
+| `POST` | `creation/icon/edit` |
+| `POST` | `creation/follow/edit` |
+| `POST` | `creation/like/edit` |
+| `POST` | `creation/playlater/edit` |
+| `POST` | `creation/collaborators/edit` |
+| `POST` | `creation/gallery/edit` |
+| `GET` | `photo/edit` |
+| `GET` | `photo/report` |
+| `POST` | `game/connection/ping` |
+| `POST` | `game/creation/launch` |
+| `POST` | `game/creation/sendToWand` |
+| `POST` | `game/keyboard/update` |
+| `POST` | `game/keyboard/close` |
+| `GET` | `events/user` |
+| `POST` | `events/user/timestamp/update` |
+| `POST` | `events/collaborator/accept` |
+| `POST` | `events/collaborator/reject` |
+| `GET` | `tags/search` |
+| `POST` | `grief/report/submit` |
+| `POST` | `/api/audio/import` |
 
 ### GET game/count/players
 
@@ -73,6 +117,58 @@ Returns the news feed, showcase playlists, etc shown on the [indreams.me](https:
 | `Trending` |
 | `User_Level` |
 | `User_OnlineStatus` |
+
+### GET search
+
+| Query param | Optional | Details |
+|:-|:-|:-|
+| `term` | Yes | Search term |
+| `categories` | Yes | Array of categories |
+| `tags` | Yes | Array of tag IDs |
+| `type` | Yes | [CreationType](#creationtype) + 'users' |
+| `sort` | Yes | Values documented below |
+
+`sort` values:
+
+| Value |
+|:-|
+| `recommended` |
+| `trending` |
+| `releasedate` |
+| `mostrecent` |
+| `mostliked` |
+| `mostplayed` |
+| `mostused` |
+
+### GET search/users
+
+| Query param | Optional | Details |
+|:-|:-|:-|
+| `term` | Yes | Search term |
+| `start` | Yes | Pagination offset |
+| `sort` | Yes | Values documented below |
+| `persona` | Yes |Values documented below |
+
+`sort` values:
+
+| Value |
+|:-|
+| `recommended` |
+| `trending` |
+| `useronline` |
+| `userlevel` |
+| `mostliked` |
+
+`persona` values:
+
+| Value |
+|:-|
+| `player` |
+| `designer` |
+| `artist` |
+| `animator` |
+| `audio` |
+| `curator` |
 
 ### GET user/profile
 
@@ -348,6 +444,40 @@ Returns details for a photo
 | Query param | Optional | Details |
 |:-|:-|:-|
 | `photoId` | No | Photo indreamsID |
+
+### GET text/locale
+
+Gets the localisation text for the indreams.me website
+
+| Query param | Optional | Details |
+|:-|:-|:-|
+| `locale` | Yes | Defaults to `en_US` |
+
+`locale` values:
+
+| Locale | Language |
+|:-|:-|
+| `ar_SA` | Arabic |
+| `da_DK` | Danish |
+| `de_DE` | German |
+| `en_GB` | English (UK) |
+| `en_US` | English (US) |
+| `es_ES` | Spanish (Spain) |
+| `es_MX` | Spanish (Latin America) |
+| `fi_FI` | Finnish |
+| `fr_FR` | French (France) |
+| `it_IT` | Italian |
+| `ja_JP` | Japanese |
+| `ko_KR` | Korean |
+| `nl_NL` | Dutch |
+| `no_NO` | Norweigan |
+| `pl_PL` | Polish |
+| `pt_BR` | Portuguese (Brazil) |
+| `pt_PT` | Portuguese (Portugal) |
+| `ru_RU` | Russian |
+| `sv_SE` | Swedish |
+| `zh_HANS` | Chinese (Simplified) |
+| `zh_HANT` | Chinese (Traditional) |
 
 ## Types
 
