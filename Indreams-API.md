@@ -20,7 +20,7 @@ The following methods are available with only HMAC auth headers:
 
 | Method | Path |
 |:-|:-|
-| `GET` | [`game/count/players`](get-gamecountplayers) |
+| `GET` | [`game/count/players`](#get-gamecountplayers) |
 | `` | |
 
 ### GET game/count/players
