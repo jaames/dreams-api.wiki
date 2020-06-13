@@ -1,4 +1,4 @@
-There are two possible formats for IDs. The indreams.me site (and its API) uses Indreams IDs, but I think the longer Dreams ID format is perhaps used internally?
+There are two possible formats for IDs. The indreams.me site and API uses Indreams IDs, there is also a longer Dreams ID format that is used in a couple of places. It's possible to convert between the two.
 
 ## Indreams ID
 
@@ -6,7 +6,7 @@ These are shorter IDs used on https://indreams.me, matching the regex `/[c|k|m|o
 
 ## Dreams ID
 
-Longer hexadecimal format matching the regex `/[c|k|m|o|g|j|n|p|r|d|t|u|v|w]{1}[a-f0-9]{14}/`
+Longer (internal?) format matching the regex `/[c|k|m|o|g|j|n|p|r|d|t|u|v|w]{1}[a-f0-9]{14}/`
 
 ## ID Type
 
