@@ -30,6 +30,16 @@ The following methods are available with only HMAC auth headers:
 | `GET` | [`user/followers`](#get-userfollowers) |
 | `GET` | [`user/following/users`](#get-userfollowingusers) |
 | `GET` | [`user/following/creations`](#get-userfollowingcreations) |
+| `GET` | [`creation/profile`](#get-creationprofile) |
+| `GET` | [`creation/credits`](#get-creationcredits) |
+| `GET` | [`creation/photos`](#get-creationphotos) |
+| `GET` | [`creation/streamed-by`](#get-creationstreamed-by) |
+| `GET` | [`creation/genealogy`](#get-creationgenealogy) |
+| `GET` | [`creation/usedin`](#get-creationusedin) |
+| `GET` | [`creation/contents`](#get-creationcontents) |
+| `GET` | [`creation/remixes`](#get-creationremixes) |
+| `GET` | [`creation/followers`](#get-creationfollowers) |
+| `GET` | [`photo/profile`](#get-photoprofile) |
 
 ### GET game/count/players
 
@@ -40,8 +50,6 @@ Returns the current number of users playing Dreams
 Returns the news feed, showcase playlists, etc shown on the [indreams.me](https://indreams.me) homepage
 
 ### GET playlist/search
-
-Returns 
 
 | Query param | Optional | Details |
 |:-|:-|:-|
@@ -74,6 +82,8 @@ Returns
 
 ### GET user/creations
 
+Returns a list of a user's creations
+
 | Query param | Optional | Details |
 |:-|:-|:-|
 | `id` | No | User's indreamsID |
@@ -97,12 +107,16 @@ Returns
 
 ### GET user/photos
 
+Returns a list of photos that a user has taken
+
 | Query param | Optional | Details |
 |:-|:-|:-|
 | `id` | No | User's indreamsID |
 | `start` | Yes | Pagination offset |
 
 ### GET user/streamed
+
+Returns a list of creations that a user has streamed
 
 | Query param | Optional | Details |
 |:-|:-|:-|
@@ -126,6 +140,8 @@ Returns
 | `mostused` |
 
 ### GET user/followers
+
+Returns a list of users that are following a user
 
 | Query param | Optional | Details |
 |:-|:-|:-|
@@ -157,6 +173,8 @@ Returns
 
 ### GET user/following/users
 
+Returns a list of users that a user is following
+
 | Query param | Optional | Details |
 |:-|:-|:-|
 | `id` | No | User's indreamsID |
@@ -187,6 +205,9 @@ Returns
 
 ### GET user/following/creations
 
+
+Returns a list of creations that a user is following
+
 | Query param | Optional | Details |
 |:-|:-|:-|
 | `id` | No | User's indreamsID |
@@ -208,12 +229,133 @@ Returns
 | `mostplayed` |
 | `mostused` |
 
+### GET creation/profile
+
+Returns the details of a creation
+
+| Query param | Optional | Details |
+|:-|:-|:-|
+| `creationId` | No | Creation indreamsID |
+
+### GET creation/credits
+
+Returns a list of users who contributed to elements of this creation
+
+| Query param | Optional | Details |
+|:-|:-|:-|
+| `id` | No | Creation indreamsID |
+| `start` | Yes | Pagination offset |
+
+### GET creation/photos
+
+Returns a list of screenshots featuring this creation
+
+| Query param | Optional | Details |
+|:-|:-|:-|
+| `id` | No | Creation indreamsID |
+| `start` | Yes | Pagination offset |
+
+### GET creation/streamed-by
+
+Returns a list of users who streamed this creation
+
+| Query param | Optional | Details |
+|:-|:-|:-|
+| `id` | No | Creation indreamsID |
+| `start` | Yes | Pagination offset |
+| `sort` | Yes | Values documented below |
+| `persona` | Yes |Values documented below |
+
+`sort` values:
+
+| Value |
+|:-|
+| `recommended` |
+| `trending` |
+| `useronline` |
+| `userlevel` |
+| `mostliked` |
+
+`persona` values:
+
+| Value |
+|:-|
+| `player` |
+| `designer` |
+| `artist` |
+| `animator` |
+| `audio` |
+| `curator` |
+
+### GET creation/genealogy
+
+Returns creations that are featured in this creation, as well as collections and remixes that feature this creation 
+
+| Query param | Optional | Details |
+|:-|:-|:-|
+| `id` | No | Creation indreamsID |
+| `versionId` | Yes | Creation version indreamsID |
+
+### GET creation/usedin
+
+Returns creations that feature this creation 
+
+| Query param | Optional | Details |
+|:-|:-|:-|
+| `id` | No | Creation indreamsID |
+| `start` | Yes | Pagination offset |
+| `categories` | Yes | Array of categories |
+| `tags` | Yes | Array of tag IDs |
+| `type` | Yes | [CreationType](#creationtype) |
+
+### GET creation/contents
+
+Returns creations that are used in this creation
+
+| Query param | Optional | Details |
+|:-|:-|:-|
+| `id` | No | Creation indreamsID |
+| `start` | Yes | Pagination offset |
+| `categories` | Yes | Array of categories |
+| `tags` | Yes | Array of tag IDs |
+| `type` | Yes | [CreationType](#creationtype) |
+
+### GET creation/remixes
+
+Returns remixes of this creation
+
+| Query param | Optional | Details |
+|:-|:-|:-|
+| `id` | No | Creation indreamsID |
+| `start` | Yes | Pagination offset |
+| `categories` | Yes | Array of categories |
+| `tags` | Yes | Array of tag IDs |
+| `type` | Yes | [CreationType](#creationtype) |
+
+### GET creation/followers
+
+Returns a list of users who are following this creation
+
+| Query param | Optional | Details |
+|:-|:-|:-|
+| `id` | No | Creation indreamsID |
+| `start` | Yes | Pagination offset |
+
+### GET photo/profile
+
+Returns details for a photo
+
+| Query param | Optional | Details |
+|:-|:-|:-|
+| `photoId` | No | Photo indreamsID |
+
 ## Types
 
 ### CreationType
 
 | Value |
 |:-|
+| `all` |
 | `dreams` |
 | `scenes` |
 | `elements` |
