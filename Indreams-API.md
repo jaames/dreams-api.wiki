@@ -14,6 +14,10 @@ The hash is an sha-256 HMAC using the key `gUkXp2s5v8y/B?E(H+MbQeThWmYq3t6w`. It
  - The request path (not including the domain but including the query string)
  - The current time (in seconds, as a string)
 
+ ## Auth Cookie
+
+Some requests also require a token to be set via the `AuthToken` cookie. If you have the game, you can grab this cookie by signing into the [indreams.me](https://indreams.me) site and navigating to `Application` > `Storage` > `Cookies` > `https://indreams.me` and filtering for `AuthToken`.
+
 ## Endpoints
 
 The following methods are available with only HMAC auth headers:
@@ -44,13 +48,13 @@ The following methods are available with only HMAC auth headers:
 | `GET` | [`photo/profile`](#get-photoprofile) |
 | `GET` | [`text/locale`](#get-textlocale) |
 
-The following methods require further authentication of some kind, probably PSN oAuth?
+The following methods also require a valid authentication cookie:
 
 | Method | Path |
 |:-|:-|
 | `POST` | `auth/presence/set` |
 | `POST` | `auth/accesstoken/update` |
-| `GET` | `user/id` |
+| `GET` | [`user/id`](#get-userid) |
 | `GET` | `user/edit` |
 | `GET` | `user/report` |
 | `GET` | `user/update` |
@@ -87,11 +91,11 @@ The following methods require further authentication of some kind, probably PSN 
 
 ### GET game/count/players
 
-Returns the current number of users playing Dreams
+Returns the current number of users playing Dreams.
 
 ### GET playlist
 
-Returns the news feed, showcase playlists, etc shown on the [indreams.me](https://indreams.me) homepage
+Returns the news feed, showcase playlists, etc shown on the [indreams.me](https://indreams.me) homepage.
 
 ### GET playlist/search
 
@@ -170,7 +174,17 @@ Returns the news feed, showcase playlists, etc shown on the [indreams.me](https:
 | `audio` |
 | `curator` |
 
+### GET user/id
+
+Returns the IndreamsID for a given username. Requires authentication.
+
+| Query param | Optional | Details |
+|:-|:-|:-|
+| `onlineId` | No | Username |
+
 ### GET user/profile
+
+Returns the user's profile information.
 
 | Query param | Optional | Details |
 |:-|:-|:-|
@@ -178,7 +192,7 @@ Returns the news feed, showcase playlists, etc shown on the [indreams.me](https:
 
 ### GET user/creations
 
-Returns a list of a user's creations
+Returns a list of a user's creations.
 
 | Query param | Optional | Details |
 |:-|:-|:-|
@@ -203,7 +217,7 @@ Returns a list of a user's creations
 
 ### GET user/photos
 
-Returns a list of photos that a user has taken
+Returns a list of photos that a user has taken.
 
 | Query param | Optional | Details |
 |:-|:-|:-|
@@ -212,7 +226,7 @@ Returns a list of photos that a user has taken
 
 ### GET user/streamed
 
-Returns a list of creations that a user has streamed
+Returns a list of creations that a user has streamed.
 
 | Query param | Optional | Details |
 |:-|:-|:-|
@@ -237,7 +251,7 @@ Returns a list of creations that a user has streamed
 
 ### GET user/followers
 
-Returns a list of users that are following a user
+Returns a list of users that are following a user.
 
 | Query param | Optional | Details |
 |:-|:-|:-|
@@ -269,7 +283,7 @@ Returns a list of users that are following a user
 
 ### GET user/following/users
 
-Returns a list of users that a user is following
+Returns a list of users that a user is following.
 
 | Query param | Optional | Details |
 |:-|:-|:-|
@@ -302,7 +316,7 @@ Returns a list of users that a user is following
 ### GET user/following/creations
 
 
-Returns a list of creations that a user is following
+Returns a list of creations that a user is following.
 
 | Query param | Optional | Details |
 |:-|:-|:-|
@@ -327,7 +341,7 @@ Returns a list of creations that a user is following
 
 ### GET creation/profile
 
-Returns the details of a creation
+Returns the details of a creation.
 
 | Query param | Optional | Details |
 |:-|:-|:-|
@@ -335,7 +349,7 @@ Returns the details of a creation
 
 ### GET creation/credits
 
-Returns a list of users who contributed to elements of this creation
+Returns a list of users who contributed to elements of this creation.
 
 | Query param | Optional | Details |
 |:-|:-|:-|
@@ -344,7 +358,7 @@ Returns a list of users who contributed to elements of this creation
 
 ### GET creation/photos
 
-Returns a list of screenshots featuring this creation
+Returns a list of screenshots featuring this creation.
 
 | Query param | Optional | Details |
 |:-|:-|:-|
@@ -353,7 +367,7 @@ Returns a list of screenshots featuring this creation
 
 ### GET creation/streamed-by
 
-Returns a list of users who streamed this creation
+Returns a list of users who streamed this creation.
 
 | Query param | Optional | Details |
 |:-|:-|:-|
@@ -385,7 +399,7 @@ Returns a list of users who streamed this creation
 
 ### GET creation/genealogy
 
-Returns creations that are featured in this creation, as well as collections and remixes that feature this creation 
+Returns creations that are featured in this creation, as well as collections and remixes that feature this creation.
 
 | Query param | Optional | Details |
 |:-|:-|:-|
@@ -394,7 +408,7 @@ Returns creations that are featured in this creation, as well as collections and
 
 ### GET creation/usedin
 
-Returns creations that feature this creation 
+Returns creations that feature this creation.
 
 | Query param | Optional | Details |
 |:-|:-|:-|
@@ -406,7 +420,7 @@ Returns creations that feature this creation
 
 ### GET creation/contents
 
-Returns creations that are used in this creation
+Returns creations that are used in this creation.
 
 | Query param | Optional | Details |
 |:-|:-|:-|
@@ -418,7 +432,7 @@ Returns creations that are used in this creation
 
 ### GET creation/remixes
 
-Returns remixes of this creation
+Returns remixes of this creation.
 
 | Query param | Optional | Details |
 |:-|:-|:-|
@@ -430,7 +444,7 @@ Returns remixes of this creation
 
 ### GET creation/followers
 
-Returns a list of users who are following this creation
+Returns a list of users who are following this creation.
 
 | Query param | Optional | Details |
 |:-|:-|:-|
@@ -447,7 +461,7 @@ Returns details for a photo
 
 ### GET text/locale
 
-Gets the localisation text for the indreams.me website
+Gets the localisation text for the indreams.me website.
 
 | Query param | Optional | Details |
 |:-|:-|:-|
