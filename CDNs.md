@@ -1,6 +1,7 @@
 ## CDNs
 
 | Domain | Usage |
+|:-|:-|
 | `cdn.indreams.me` | Production CDN |
 | `cdn-scratch.indreams.me` | Staging CDN? |
 

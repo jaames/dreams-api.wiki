@@ -14,9 +14,11 @@ The hash is an sha-256 HMAC using the key `gUkXp2s5v8y/B?E(H+MbQeThWmYq3t6w`. It
  - The request path (not including the domain but including the query string)
  - The current time (in seconds, as a string)
 
- ## Auth Cookie
+ ## JWT Auth
 
-Some requests also require a token to be set via the `AuthToken` cookie. If you have the game, you can grab this cookie by signing into the [indreams.me](https://indreams.me) site and navigating to `Application` > `Storage` > `Cookies` > `https://indreams.me` and filtering for `AuthToken`.
+Some requests also require a JWT to be set via the `AuthToken` cookie. If you have the game, you can grab this cookie by signing into the [indreams.me](https://indreams.me) site and navigating to `Application` > `Storage` > `Cookies` > `https://indreams.me` in Google Chrome's devtools.
+
+indreams.me JWTs use HMACSHA256 and seem to be valid for up to a week after they've been issued. The payload contains various details about the user including their `accessToken`, permissions and profile images.
 
 ## Endpoints
 
@@ -48,7 +50,7 @@ The following methods are available with only HMAC auth headers:
 | `GET` | [`photo/profile`](#get-photoprofile) |
 | `GET` | [`text/locale`](#get-textlocale) |
 
-The following methods also require a valid authentication cookie:
+The following methods also require JWT auth:
 
 | Method | Path |
 |:-|:-|
