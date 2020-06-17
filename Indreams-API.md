@@ -1,4 +1,6 @@
-This API is used by the frontend of the official [indreams.me](https://indreams.me) website, and is available under `https://indreams.me/api/`. Luckily not all of the endpoints require PSN auth, so it's possible to scrape some metadata for users/dreams/collections/etc from here.
+This JSON API is used by the frontend of the official [indreams.me](https://indreams.me) website, and is available under `https://indreams.me/api/`. Luckily not all of the endpoints require PSN auth, so it's possible to scrape some metadata for users/dreams/collections/etc from here.
+
+As far as I can infer (from error messages and the suchlike) this API is powered by a NodeJS server, but interacts with an internal API that's potentially using GraphQL or something similar.
 
 ## HMAC Auth Headers
 
@@ -18,7 +20,7 @@ The hash is an sha-256 HMAC using the key `gUkXp2s5v8y/B?E(H+MbQeThWmYq3t6w`. It
 
 Some requests also require a JWT to be set via the `AuthToken` cookie. If you have the game, you can grab this cookie by signing into the [indreams.me](https://indreams.me) site and navigating to `Application` > `Storage` > `Cookies` > `https://indreams.me` in Google Chrome's devtools.
 
-indreams.me JWTs use HMACSHA256 and seem to be valid for up to a week after they've been issued. The payload contains various details about the user including their `accessToken`, permissions and profile images.
+indreams.me JWTs use HMACSHA256 and seem to be valid for up to a week after they've been issued. The payload contains various details about the user including their `accessToken`, permissions, profile images, etc
 
 ## Endpoints
 
@@ -60,7 +62,7 @@ The following methods also require JWT auth:
 | `GET` | `user/edit` |
 | `GET` | `user/report` |
 | `GET` | `user/update` |
-| `POST` | `user/metadata/edit` |
+| `POST` | [`user/metadata/edit`](#post-usermetadataedit) |
 | `POST` | `user/hub/reset` |
 | `POST` | `user/role/switch` |
 | `POST` | `user/role/reset` |
@@ -89,7 +91,7 @@ The following methods also require JWT auth:
 | `POST` | `events/collaborator/reject` |
 | `GET` | `tags/search` |
 | `POST` | `grief/report/submit` |
-| `POST` | `/api/audio/import` |
+| `POST` | `audio/import` |
 
 ### GET game/count/players
 
@@ -178,7 +180,7 @@ Returns the news feed, showcase playlists, etc shown on the [indreams.me](https:
 
 ### GET user/id
 
-Returns the IndreamsID for a given username. Requires authentication.
+Returns the IndreamsID for a given username. Requires JWT auth.
 
 | Query param | Optional | Details |
 |:-|:-|:-|
@@ -317,7 +319,6 @@ Returns a list of users that a user is following.
 
 ### GET user/following/creations
 
-
 Returns a list of creations that a user is following.
 
 | Query param | Optional | Details |
@@ -340,6 +341,10 @@ Returns a list of creations that a user is following.
 | `mostliked` |
 | `mostplayed` |
 | `mostused` |
+
+### POST user/metadata/edit
+
+Updates user metadata. Requires JWT auth.
 
 ### GET creation/profile
 
