@@ -529,7 +529,7 @@ The post body contains the audio data. Audio is signed integer 32-bit PCM sample
 |:-|:-|:-|
 | 0 | Int32 | Number of header ints (16 * number of blocks + 8) |
 | 4 | Int32 | Number of channels (1 or 2) |
-| 8 | Int32 | Total number of bytes in the whole PCM data |
+| 8 | Int32 | Total number of bytes in the whole file |
 | 12 to 32 | null | not used |
 
 **Block Table:**
@@ -538,7 +538,7 @@ The post body contains the audio data. Audio is signed integer 32-bit PCM sample
 |:-|:-|:-|
 | 0 | Int32 | start offset |
 | 4 | Int32 | end offset |
-| 8 | Int32 | note ? |
+| 8 | Int32 | note (in the 12-tone chromatic scale?) |
 | 12 | Int32 | finetune |
 | 16 | Int32 | gain |
 | 20 | Int32 | playmode? can be `1` or `0` |
