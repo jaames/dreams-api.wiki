@@ -1,6 +1,6 @@
 This JSON API is used by the frontend of the official [indreams.me](https://indreams.me) website, and is available under `https://indreams.me/api/`. Luckily not all of the endpoints require PSN auth, so it's possible to scrape some metadata for users/dreams/collections/etc from here.
 
-As far as I can infer (from error messages and the suchlike) this API is powered by a NodeJS server, but interacts with an internal API that's potentially using GraphQL or something similar.
+As far as I can infer (from error messages and the suchlike) this API is built with NodeJS, but interacts with an internal API that's potentially using GraphQL or something similar.
 
 ## HMAC Auth Headers
 
@@ -91,7 +91,7 @@ The following methods also require JWT auth:
 | `POST` | `events/collaborator/reject` |
 | `GET` | `tags/search` |
 | `POST` | `grief/report/submit` |
-| `POST` | `audio/import` |
+| `POST` | [`audio/import`](#post-audioimport) |
 
 ### GET game/count/players
 
@@ -499,6 +499,51 @@ Gets the localisation text for the indreams.me website.
 | `sv_SE` | Swedish |
 | `zh_HANS` | Chinese (Simplified) |
 | `zh_HANT` | Chinese (Traditional) |
+
+### POST audio/import
+
+Imports audio into the game. This only actually works for accounts that can enter "Alex Evans mode" (devs, admins and CMs). 
+
+#### Audio Import Auth Headers
+
+This endpoint requires JWT auth, and a variant of HMAC auth that works slightly differently.
+
+| Header | Value |
+|:-|:-|
+| `X-Auth` | Hash digest as a hex string |
+| `X-TS` | Current time in seconds |
+| `X-Filename` | URL-safe audio filename |
+
+The hash is an sha-256 HMAC using the key `gUkXp2s5v8y/B?E(H+MbQeThWmYq3t6w`. It's calculated from the following data, in order:
+ - The audio filename, formatted to be URL-safe
+ - The request path (not including the domain but including the query string)
+ - The current time (in seconds, as a string)
+
+#### Audio Data
+
+The post body contains the audio data. Audio is signed integer 32-bit PCM sampled at 48000Hz (I think?), with either 1 or 2 channels, with the following header structure:
+
+**Header:**
+
+| Type | Details |
+|:-|:-|
+| Int32 | Size of header (16 * number of blocks + 8) |
+| Int32 | Number of channels (1 or 2) |
+
+**Block Table:**
+
+| Type | Details |
+|:-|:-|
+| Int32 | start offset, but for the first block this is actually the total number of bytes in the whole PCM data |
+| Int32 | end offset |
+| Int32 | note ? |
+| Int32 | finetune |
+| Int32 | gain |
+| Int32 | playmode? can be `1` or `0` |
+| Int32 | loop start |
+| Int32 | loop end |
+
+After the header is the audio data, stored in blocks of 2048 samples each.
 
 ## Types
 
