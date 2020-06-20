@@ -525,23 +525,26 @@ The post body contains the audio data. Audio is signed integer 32-bit PCM sample
 
 **Header:**
 
-| Type | Details |
-|:-|:-|
-| Int32 | Size of header (16 * number of blocks + 8) |
-| Int32 | Number of channels (1 or 2) |
+| Offset | Type | Details |
+|:-|:-|:-|
+| 0 | Int32 | Number of header ints (16 * number of blocks + 8) |
+| 4 | Int32 | Number of channels (1 or 2) |
+| 8 | Int32 | Total number of bytes in the whole PCM data |
+| 12 to 32 | null | not used |
 
 **Block Table:**
 
-| Type | Details |
-|:-|:-|
-| Int32 | start offset, but for the first block this is actually the total number of bytes in the whole PCM data |
-| Int32 | end offset |
-| Int32 | note ? |
-| Int32 | finetune |
-| Int32 | gain |
-| Int32 | playmode? can be `1` or `0` |
-| Int32 | loop start |
-| Int32 | loop end |
+| Offset | Type | Details |
+|:-|:-|:-|
+| 0 | Int32 | start offset |
+| 4 | Int32 | end offset |
+| 8 | Int32 | note ? |
+| 12 | Int32 | finetune |
+| 16 | Int32 | gain |
+| 20 | Int32 | playmode? can be `1` or `0` |
+| 24 | Int32 | loop start |
+| 28 | Int32 | loop end |
+| 32 to 64 | null | not used |
 
 After the header is the audio data, stored in blocks of 2048 samples each.
 
