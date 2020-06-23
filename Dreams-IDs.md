@@ -12,19 +12,19 @@ Longer (internal?) format matching the regex `/[c|k|m|o|g|j|n|p|r|d|t|u|v|w]{1}[
 
 In both formats, the first character of the ID denotes the type of thing it refers to:
 
-| Char | thingType |
-|:-|:-|
-| `c` | COLLECTION |
-| `k` | COMMENT |
-| `m` | DREAM |
-| `o` | ELEMENT |
-| `g` | GREIF |
-| `j` | IDENTITY |
-| `n` | NEWS |
-| `p` | PHOTO |
-| `r` | REVISION |
-| `d` | SCENE |
-| `t` | TAG |
-| `u` | USER |
-| `v` | VERSION |
-| `w` | WEBPAGE |
+| Char | ThingType | notes
+|:-|:-|:-|
+| `c` | COLLECTION | |
+| `k` | COMMENT | |
+| `m` | DREAM | Interally called **m**aps |
+| `o` | ELEMENT | Internally called **o**bjects |
+| `g` | GREIF | |
+| `j` | IDENTITY | WTF is this |
+| `n` | NEWS | |
+| `p` | PHOTO | |
+| `r` | REVISION | |
+| `d` | SCENE | Internally called **d**reams |
+| `t` | TAG | |
+| `u` | USER | |
+| `v` | VERSION | |
+| `w` | WEBPAGE | what??? |
