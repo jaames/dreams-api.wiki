@@ -1,4 +1,4 @@
-This JSON API is used by the frontend of the official [indreams.me](https://indreams.me) website, and is available under `https://indreams.me/api/`. Luckily not all of the endpoints require PSN auth, so it's possible to scrape some metadata for users/dreams/collections/etc from here.
+This JSON API is used by the frontend of the official [indreams.me](https://indreams.me) website, and is available under `https://indreams.me/api/`. Luckily not all of the endpoints require PSN auth.
 
 As far as I can infer (from error messages and the suchlike) this API is built with NodeJS, but interacts with an internal API that's potentially using GraphQL or something similar.
 
