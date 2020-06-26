@@ -2,7 +2,7 @@ When loading a Dream, the game actually fetches quite a few different files from
 
 ## ummmMc
 
-Files with the 6-byte magic `ummmMc` always seem to be the first file requested when loading a Dream. I guess they represent some kind of altas/index of all the other bits that should go into the Dream, but not really sure how they work.
+Files with the 6-byte magic `ummmMc` always seem to be the first file requested when loading a Dream. I guess they represent some kind of altas/index (or s**umm**ary **m**ap, but that's a stretch) of all the other bits that should go into the Dream, but not really sure how they work.
 
 ## Blocks
 
@@ -79,5 +79,3 @@ This section seems to be compressed, I'm unsure what it does.
 ## dat99m
 
 Files with the 6-byte magic `dat99m` always seem to be among the last files requested. I'm guessing these contain audio, possibly using some varation of the atrac9 compression format without a header?
-
-
