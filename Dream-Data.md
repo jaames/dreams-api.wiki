@@ -1,5 +1,7 @@
 When loading a Dream, the game actually fetches quite a few different files from the CDN.
 
+A lot of this data is compressed using an unknown algorithm. I've tested zlib (various window sizes), gzip, lz77, lz4, brotli and zstd at various offsets to no avail. [This Twitter thread](https://twitter.com/mmalex/status/725409667212541953) suggests they're potentially using the proprietary Oodle SDK, but using an [open source implementation](https://github.com/rarten/ooz/) of this didn't work either.
+
 ## ummmMc
 
 Files with the 6-byte magic `ummmMc` always seem to be the first file requested when loading a Dream. I guess they represent some kind of altas/index (or s**umm**ary **m**ap, but that's a stretch) of all the other bits that should go into the Dream, but not really sure how they work.
