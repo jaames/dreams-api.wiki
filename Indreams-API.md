@@ -49,6 +49,7 @@ The following methods are available with only HMAC auth headers:
 | `GET` | [`creation/contents`](#get-creationcontents) |
 | `GET` | [`creation/remixes`](#get-creationremixes) |
 | `GET` | [`creation/followers`](#get-creationfollowers) |
+| `GET` | [`comment/search`](#get-commentsearch) |
 | `GET` | [`photo/profile`](#get-photoprofile) |
 | `GET` | [`text/locale`](#get-textlocale) |
 
@@ -78,6 +79,10 @@ The following methods also require JWT auth:
 | `POST` | `creation/playlater/edit` |
 | `POST` | `creation/collaborators/edit` |
 | `POST` | `creation/gallery/edit` |
+| `GET` | [`comment/report`](#get-commentreport) |
+| `POST` | [`comment/add`](#get-commentadd) |
+| `POST` | [`comment/delete`](#get-commentadd) |
+| `POST` | [`comment/vote`](#get-commentvote) |
 | `GET` | `photo/edit` |
 | `GET` | `photo/report` |
 | `POST` | `game/connection/ping` |
@@ -458,9 +463,80 @@ Returns a list of users who are following this creation.
 | `id` | No | Creation indreamsID |
 | `start` | Yes | Pagination offset |
 
+### GET comment/search
+
+Returns a list of comments or reviews for a creation.
+
+| Query param | Optional | Details |
+|:-|:-|:-|
+| `id` | No | Creation indreamsID |
+| `type` | Yes | Comment type |
+| `start` | Yes | Pagination offset |
+
+`type` values:
+
+| type |
+|:-|
+| `COMMENT` |
+| `REVIEW` |
+| `FEEDBACK` |
+| `BUG` |
+
+### GET comment/report
+
+Returns a comment report form or something.
+
+| Query param | Optional | Details |
+|:-|:-|:-|
+| `commentId` | No | Comment indreamsID |
+
+### POST comment/add
+
+Returns a comment report form or something.
+
+The request payload is JSON with the following keys:
+
+| Key | Optional | Details |
+|:-|:-|:-|
+| `subjectId` | No | IndreamsID for the thing to be commented on, can be a dream, user or collection |
+| `text` | No | Comment content |
+| `type` | No | Comment type |
+| `parentId` | Yes | IndreamsID for a comment to reply to |
+
+`type` values:
+
+| type |
+|:-|
+| `COMMENT` |
+| `REVIEW` |
+| `FEEDBACK` |
+| `BUG` |
+
+### POST comment/delete
+
+Deletes a comment.
+
+The request payload is JSON with the following keys:
+
+| Key | Optional | Details |
+|:-|:-|:-|
+| `id` | No | comment IndreamsID |
+
+
+### POST comment/id
+
+Upvote/downvote a comment.
+
+The request payload is JSON with the following keys:
+
+| Key | Optional | Details |
+|:-|:-|:-|
+| `id` | No | comment IndreamsID |
+| `vote` | No | `-1` for downvote, `1` for upvote, `0` for reset |
+
 ### GET photo/profile
 
-Returns details for a photo
+Returns details for a photo.
 
 | Query param | Optional | Details |
 |:-|:-|:-|
