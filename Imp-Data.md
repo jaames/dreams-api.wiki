@@ -26,13 +26,3 @@ One thing of interest is the end of the imp file, which always seems to contain 
 
 * byte - data length
 * ascii string
-
-In most other files I've looked at so far, they're in a compressed form:
-
-* byte - uncompressed data length (sometimes this seems to be bit-shifted by one place, don't know why)
-* byte - pointer to a previous part of the file, incrementing backwards from the current position
-* byte - null, maybe indicates end of the pointer?
-* byte - unknown, varies quite a lot, possibly flags and somehow contains the length to read from the pointer position?
-* data
-
-It's unclear what identifies whether one of these chunks are compressed or not.
