@@ -2,15 +2,13 @@ When loading a Dream, the game actually fetches quite a few different files from
 
 A lot of this data is compressed using an unknown algorithm. I've tested zlib (various window sizes), gzip, lz77, lz4, brotli and zstd at various offsets to no avail. [This Twitter thread](https://twitter.com/mmalex/status/725409667212541953) suggests they're potentially using the proprietary Oodle SDK, but using an [open source implementation](https://github.com/rarten/ooz/) of this didn't work either.
 
-## ummmMc
+## Blob Data
 
-Files with the 6-byte magic `ummmMc` always seem to be the first file requested when loading a Dream. I guess they represent some kind of altas/index (or s**umm**ary **m**ap, but that's a stretch) of all the other bits that should go into the Dream, but not really sure how they work.
+These contain the bulk of the Dream data; sculpts, animation and logic. They also seem to be quite compressed or encrypted. There can be several of these if the dream is quite large or contains a lot of third party objects.
 
-## Blocks
+The first blob seems to always have the magic `ummm`.
 
-These files don't have any consistent magic. Unsure what they're used for exactly, but they appear to contain the bulk of the Dream data; sculpts, animation and logic. They also seem to be quite compressed.
-
-## TRST
+## Text Data
 
 Files with the 4-byte magic `TRST` contain text strings (and their **tr**an**s**la**t**ions) for your Dream. These don't seem to have very much compression, and are actually relatively simple:
 
@@ -78,6 +76,6 @@ Following this is the actual data for each string
 
 This section seems to be compressed, I'm unsure what it does.
 
-## dat99m
+## Audio Data
 
-Files with the 6-byte magic `dat99m` always seem to be among the last files requested. I'm guessing these contain audio, possibly using some varation of the atrac9 compression format without a header?
+Files with the magic `dat9` always seem to be among the last files requested. These contain audio, possibly using some varation of the atrac9 compression format without a header?
