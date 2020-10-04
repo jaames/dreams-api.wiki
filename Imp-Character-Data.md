@@ -5,4 +5,4 @@ Imp data is compressed as an lz4 stream, once decompressed the file header struc
 | Type | Details |
 |:-|:-|
 | `char[4]` | Magic `pmI_` ("_Imp" backwards) |
-| `uint32`  | Data size? |
+| `uint32`  | Format revision |
