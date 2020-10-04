@@ -1,8 +1,4 @@
-# Text Data
-
-These contain strings for a given dream, allowing it to be translated into multiple languages
-
-Files with the 4-byte magic `TRST` contain text strings (and their **tr**an**s**la**t**ions) for your Dream. These don't seem to have very much compression, and are actually relatively simple:
+These contain strings for a given Dream, allowing it to be translated into multiple languages.
 
 ## Header
 
