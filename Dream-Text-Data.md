@@ -7,7 +7,7 @@ These files begin with a 40-byte header:
 | Offset | Type | Details |
 |:-|:-|:-|
 | 0x0  | char[4]| File magic `TRST` |
-| 0x4  | uint32 | Unknown; seen hardcoded as `3` in the app's code |
+| 0x4  | uint32 | Format revision; seen hardcoded as `3` in the app's code |
 | 0x8  | uint32 | `TRNX` block count |
 | 0xC  | uint32 | Default block ID |
 | 0x10 | byte[8]| Unknown; seen as null |
@@ -32,7 +32,7 @@ As far as I can tell, there's one TRNX block per language. Each block begins wit
 | Offset | Type | Details |
 |:-|:-|:-|
 | 0x0  | char[4]| Block magic `TRNX` |
-| 0x4  | uint32 | Unknown; seen as `4` |
+| 0x4  | uint32 | Format revision; seen hardcoded as `4` |
 | 0x8  | byte[4]| Unknown |
 | 0xC  | byte[4]| Unknown; seen as null |
 | 0x10 | uint32 | Number of string definitions in this block |
