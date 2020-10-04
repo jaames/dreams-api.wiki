@@ -7,7 +7,7 @@ Once decompressed:
 | Type | Details |
 |:-|:-|
 | `char[4]` | File magic "mmmM", M is likely for "map", which is what Dreams are called internally |
-| `uint32` | Format version? |
+| `uint32` | Format revision |
 | `uint32` | Unknown, seen as null |
 | `uint32` | Unknown, seen as null |
 | `uint32` | Unknown |
