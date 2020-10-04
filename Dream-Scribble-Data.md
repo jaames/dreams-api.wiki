@@ -5,7 +5,7 @@ Not sure what these files are for, they only seem to be used for Dreams where th
 | Type | Details |
 |:-|:-|
 | `char[4]` | Magic "brcS" |
-| `uint32` | Format version maybe |
+| `uint32` | Format revision |
 
 Header is possibly longer than this
 
