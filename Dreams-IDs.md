@@ -16,10 +16,10 @@ In both formats, the first character of the ID denotes the type of thing it refe
 |:-|:-|:-|
 | `c` | COLLECTION | |
 | `k` | COMMENT | |
-| `m` | DREAM | Interally called **m**aps |
+| `m` | DREAM | Internally called **m**aps |
 | `o` | ELEMENT | Internally called **o**bjects |
 | `g` | GREIF | |
-| `j` | IDENTITY | WTF is this |
+| `j` | IDENTITY | User identity |
 | `n` | NEWS | |
 | `p` | PHOTO | |
 | `r` | REVISION | |
