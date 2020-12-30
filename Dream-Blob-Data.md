@@ -15,7 +15,7 @@ Once decompressed:
 
 ## Body
 
-The rest of the format is currently unknown -- it's pretty complicated, so it'll take a while to figure it out. But we do know that Dreams stores things as a series of edits, and sculpts are based around basic CSG operations with a small set of simple primitives.
+The rest of the format is currently unknown -- it's pretty complicated, so it'll take a while to figure it out. But we do know that Dreams stores things as a series of edits, and sculpts are based around basic CSG operations with a small set of volumetric primitives.
 
 ## Notes
 
